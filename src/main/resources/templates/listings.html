@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>LittleNest — Listings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f7f4; }
+    .navbar { background: #2e7d5e; }
+    .navbar-brand, .nav-link { color: #fff !important; }
+    .card { border: none; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); transition: transform 0.15s; }
+    .card:hover { transform: translateY(-3px); }
+    .rent-badge { background: #2e7d5e; color: white; border-radius: 10px; padding: 6px 14px; font-weight: 700; font-size: 1.1rem; }
+    .tag { display: inline-block; background: #e8f5ee; color: #2e7d5e; border-radius: 8px; padding: 3px 10px; font-size: 0.8rem; margin: 2px; }
+    .tag-red { background: #fdecea; color: #c62828; }
+    .btn-contact { background: #2e7d5e; color: white; border: none; border-radius: 8px; }
+    .btn-contact:hover { background: #1f5c44; color: white; }
+    .hero-bar { background: linear-gradient(135deg, #2e7d5e, #52b788); color: white; padding: 40px 0; border-radius: 0 0 24px 24px; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg px-4">
+  <a class="navbar-brand fw-bold fs-4" href="/home">🏡 LittleNest</a>
+  <div class="ms-auto d-flex gap-3 align-items-center">
+    <a class="nav-link" href="/matches">Matches</a>
+    <a class="nav-link" href="/listings">Listings</a>
+    <a class="nav-link" href="/profile">Profile</a>
+    <a class="nav-link" href="/logout">Sign Out</a>
+  </div>
+</nav>
+
+<div class="hero-bar text-center mb-5">
+  <h2 class="fw-bold">🏠 Housing Listings</h2>
+  <p class="mb-0 opacity-75">Student-friendly rentals near campus — updated regularly.</p>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-md-6" th:each="listing : ${listings}">
+      <div class="card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5 class="fw-bold mb-0" th:text="${listing.title}"></h5>
+          <span class="rent-badge" th:text="'$' + ${listing.rent} + '/mo'"></span>
+        </div>
+
+        <p class="text-muted small mb-2">
+          📍 <span th:text="${listing.address}"></span>
+        </p>
+
+        <p class="text-muted mb-3" th:text="${listing.description}"></p>
+
+        <div class="mb-3">
+          <span class="tag" th:text="${listing.bedrooms} + ' BR'"></span>
+          <span class="tag">📅 <span th:text="${listing.availableFrom}"></span></span>
+          <span th:class="${listing.petsAllowed} ? 'tag' : 'tag tag-red'"
+                th:text="${listing.petsAllowed} ? '🐾 Pets OK' : '🚫 No Pets'"></span>
+          <span th:class="${listing.smokingAllowed} ? 'tag' : 'tag tag-red'"
+                th:text="${listing.smokingAllowed} ? '🚬 Smoking OK' : '🚭 No Smoking'"></span>
+        </div>
+
+        <a th:href="'mailto:' + ${listing.contactEmail}" class="btn btn-contact w-100 mt-auto">
+          ✉️ Contact Landlord
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${#lists.isEmpty(listings)}" class="text-center py-5">
+    <div style="font-size:3rem">🏚️</div>
+    <h5 class="mt-3 fw-bold">No listings yet</h5>
+    <p class="text-muted">Check back soon — new listings are added regularly.</p>
+  </div>
+</div>
+</body>
+</html>
